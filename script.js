@@ -428,7 +428,9 @@ Specialist in building robust web servers, LLM orchestration pipelines, and data
         
         async function fetchGitHubData() {
             try {
-                const response = await fetch('https://github-contributions-api.jogruber.de/v4/gaurav4288');
+                // Add cache-busting query param to get fresh data
+                const cacheBuster = `?t=${Date.now()}`;
+                const response = await fetch(`https://github-contributions-api.jogruber.de/v4/gaurav4288${cacheBuster}`);
                 const data = await response.json();
                 
                 // Map the data into a dictionary for easy lookup: { 'YYYY-MM-DD': {count, level} }
